@@ -1,17 +1,6 @@
-export default {
-	mounted(el) {
-		document.body.addEventListener('mousemove', event => {
-			let x = event.pageX;
-			let xEl = el.getBoundingClientRect().left
+import mouseMoveDirective from './mouseMoveDirective.js';
 
-			if(x > xEl)
-				el.classList.add("img-rotated-scale");
-			else
-				el.classList.remove("img-rotated-scale");
-
-		});
-	},
-	unmounted() {
-		document.removeEventListener("mousemove", ()=>{});
-	}
-};
+export default mouseMoveDirective((el, binding, event) => {
+  const left = el.getBoundingClientRect().left;
+  el.classList.toggle('img-rotated-scale', event.pageX > left);
+}, () => document.body);
